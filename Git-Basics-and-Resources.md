@@ -1,14 +1,14 @@
-## Basics
+# Basics
 Git is not as scary as it seems I promise. 
 
-### Resources: 
+## Resources
 
 This is a great primer for beginners: https://github.com/cs-clarence/git-primer 
 
 Great info about branches: https://www.w3schools.com/git/git_branch.asp 
 
 
-### Basic commands 
+## Basic commands 
 assuming you’re using a cli (command line interface, the terminal): 
 
 * `git init` <- Makes an empty .git file in your current directory, so your version history can start getting tracked for this repository. 
@@ -43,13 +43,13 @@ Github’s documentation on the topic is here: https://docs.github.com/en/pull-r
 * `git checkout [branch name]` <- Moves you over to this branch. Does not take your work with you! Make sure you’ve committed. 
 git status <- Tells you stuff like your working branch, the tracked files, the untracked files, the new changes, and things that will be added in your next commit. 
 
-## Best practices
+# Best practices
 
-* Never. Never never never neverennevnernenrenvenrner push passwords, login info, or any private key. Please scrub your code of them or (even better) keep them in your environment variables. 
+* Never. Never never never neverennevnernenrenvenrner push passwords, login info, or any private key. Please scrub your code of them or (even better) keep them in your environment variables. There are pre-commit hooks like `detect-private-key` from the [pre-commit repo](https://github.com/pre-commit/pre-commit-hooks#detect-private-key), which can help you with this. 
 
 * Don’t push data or a large number of network weights. This takes a long time to upload and a long time to pull and will eventually have us pushing against storage limits of github. Use DeepGotData or Zendo Instead!~ 
 
-* Use a type of linter or pre-commit hooks, as provided by our template repo (link)
+* Use a type of linter or pre-commit hooks. 
 
 * Commit often and commit with descriptive comments
 
@@ -63,12 +63,12 @@ git status <- Tells you stuff like your working branch, the tracked files, the u
 
 * Include a .gitignore, that makes sure you don’t track things like pycaches or any other compiled code. This can potentially cause issues when installing on different os’. 
 
-## Github Actions: 
+# Github Actions: 
 * Github supports something called ‘actions’. Which is basically just a script that’s triggered when you take a… get this… action on github. 
 * Main docs are here: https://docs.github.com/en/actions
 * We have some of them included in the template repos! Check them out! 
 * They’re fantastic for automatically updating things, or automatically running tests.
 
  
-## If in a panic:
+# If in a panic
 https://ohshitgit.com/ 😤
