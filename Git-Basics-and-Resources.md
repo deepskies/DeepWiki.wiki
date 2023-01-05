@@ -63,7 +63,7 @@ git status <- Tells you stuff like your working branch, the tracked files, the u
 
 * Include a .gitignore, that makes sure you don’t track things like pycaches or any other compiled code. This can potentially cause issues when installing on different os’. 
 
-# Github Actions: 
+# Github Actions
 * Github supports something called ‘actions’. Which is basically just a script that’s triggered when you take a… get this… action on github. 
 * Main docs are here: https://docs.github.com/en/actions
 * We have some of them included in the template repos! Check them out! 
