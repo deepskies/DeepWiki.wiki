@@ -72,4 +72,30 @@ When run, even though there's no execution code, just a single import statement,
 
 * You can find a great long form explainer for why this happens in this thread: https://stackoverflow.com/questions/419163/what-does-if-name-main-do  
 
+## Tested
+
+* Your code should...work. Not the first time its written for sure, but when released to the world, there needs to be checks in place that make sure it does what it says it does. This is where (unit tests)[link to the page with our references] come in.
+* Unit tests take individual piece of code, and test it in various circumstances. They should cover the majority of possibilities for how your code will be run. 
+* Because python is not a compiled language, just running your code is not making sure every part of it works. Unit tests should cover each part of your if/else loops, and check that errors are thrown that are expected to be thrown, and any intended behavior is working as described. 
+* A good way to start writing test cases is to think about how your code fits together, and write a function that checks that steps between each section and verifies that what you think is happening is actually happening. 
+* Recommended file structure: 
+```
+>Project 
+ ->project
+  --> foo.py
+ ->test
+  --> foo_test.py
+```
+
+* We recommend using the (pytest)[https://docs.pytest.org/en/7.2.x/] framework as a test case runner. 
+* A quick pytest example: 
+```
+def func(x): 
+   return x+1
+
+def test_func(): 
+  test_input = 5
+  expected_output = 6 
+  assert func(test_input) == expected_output
+```
 
