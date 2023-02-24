@@ -1,6 +1,10 @@
 Welcome to the DeepWiki wiki!
 
-<This is where Ashia's nice home page goes> 
+This wiki aims to provide structure and recommendation to help people write better code. 
 
-Todo List: 
-* Unit Tests!!! Unit Test docs!
+First off it’s important to remember that
+
+![](https://i.imgur.com/GJpOk0N.png)
+
+Meaning that we want to help you stay organized and prep code for publication.
+ If you already have a different management system that works for you, that’s fine too! But in this case, please make sure you have all the required ingredients for someone outside the crew to clone your repo and run your code. 
