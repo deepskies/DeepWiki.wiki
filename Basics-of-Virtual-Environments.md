@@ -45,8 +45,8 @@ Toml file - you can define where it pulls from to build dependencies. It can als
 * A little too easy to communicate with private repos, doesn’t scrub log in. Sessions end really fast, so it’s not an issue in most cases, but it is something to be aware of. 
 
 # Conda 
-* conda is a package management system developed by a company called Anaconda, which is often in use on clusters but which can also be used on a personal machine
-* you can install either the whole enchilada, called anaconda, or the, uh, miniature taco, called miniconda (which includes pip for sure, plus also I think numpy, scipy, and a few other essentials); they are [compared here](https://docs.conda.io/projects/conda/en/stable/user-guide/install/download.html#anaconda-or-miniconda), though at a debatably useful level of detail
+* `conda` is a package management system developed by a company called Anaconda, which is often in use on clusters but can also be used on a personal machine
+* you can install either the whole enchilada, called `anaconda`, or the, uh, miniature taco, called `miniconda` (which includes `pip` for sure, plus also I think `numpy`, `scipy`, and a few other essentials); they are [compared here](https://docs.conda.io/projects/conda/en/stable/user-guide/install/download.html#anaconda-or-miniconda), though at a debatably useful level of detail
 
 ## Upsides 
 * easy package management – start with `conda install <package>` and it takes care of dependencies for you; keep updated with `conda update <package>` or, even more usefully once you have a robust environment in place, `conda update --all`
