@@ -1,4 +1,4 @@
-Welcome to the DeepWiki wiki!
+Welcome to the DeepWiki!
 
 This wiki aims to provide structure and recommendations to help people write better code, especially for science-related applications. 
 
