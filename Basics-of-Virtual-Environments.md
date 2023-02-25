@@ -1,7 +1,10 @@
-* Virtual Environments are fun! They are great! They are my best friends. 
-* Prevent dependencies of one project impacting another project 
-* Let people know what code bases and versions they need to run your stuff without hassle (they conveniently package up all of your dependencies for when other people need to run your code :)
-* You’ll want at least one distinct virtual environment for each project. You might have one for each major result milestone.
+**Virtual Environments are fun! They are great! They are my best friends. **
+
+Why? They ... 
+* ... prevent dependencies of one project from impacting another project. 
+* ... let people know what code bases and versions they need to run your stuff without hassle (they conveniently package up all of your dependencies for when other people need to run your code. :)
+
+You’ll want at least one distinct virtual environment for each project. You might have one for each major result milestone.
 
 # Poetry 
 Our preferred method! 
