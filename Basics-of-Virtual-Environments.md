@@ -1,4 +1,4 @@
-**Virtual Environments are fun! They are great! They are my best friends. **
+**Virtual Environments are fun! They are great! They are my best friends.**
 
 Why? They ... 
 * ... prevent dependencies of one project from impacting another project. 
