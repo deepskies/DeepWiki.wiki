@@ -8,10 +8,6 @@ You’ll want at least one distinct virtual environment for each project. You mi
 
 
 
-
-
-<br />
-<br />
 <br />
 
 # Poetry 
@@ -52,6 +48,8 @@ Toml file - you can define where it pulls from to build dependencies. It can als
 * No environment logging - You need to remember what repos are set up with poetry and where they are. 
 * A little too easy to communicate with private repos, doesn’t scrub log in. Sessions end really fast, so it’s not an issue in most cases, but it is something to be aware of. 
 
+<br />
+<br />
 # Conda 
 * `conda` is a package management system developed by a company called Anaconda, which is often in use on clusters but can also be used on a personal machine
 * you can install either the whole enchilada, called `anaconda`, or the, uh, miniature taco, called `miniconda` (which includes `pip` for sure, plus also I think `numpy`, `scipy`, and a few other essentials); they are [compared here](https://docs.conda.io/projects/conda/en/stable/user-guide/install/download.html#anaconda-or-miniconda), though at a debatably useful level of detail
@@ -66,6 +64,8 @@ Toml file - you can define where it pulls from to build dependencies. It can als
 * conda-forge is open source (not administered by Anaconda)
 * even miniconda is fairly “heavy” and the dependency solver takes O(10s) to run, so it’s not lightning speed
 
+<br />
+<br />
 # Mamba 
 * Have you ever thought about installing conda and felt “wow, this just seems too heavy for me, the dependency solver sounds like it takes foreeeeever to run, and I really value open-source projects!”? Well mamba might be the solution for you!
 * mamba is a drop-in replacement for conda: you can start with `mamba install <package>`, for example, then create a venv with `mamba create -n <new name> jax numpy matplotlib`, and stay up-to-date with `mamba update --all`
