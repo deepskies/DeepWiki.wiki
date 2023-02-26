@@ -4,9 +4,9 @@ This wiki aims to provide structure and recommendations to help people write bet
 
 First off it’s important to remember that ...
 
-<p align="center">
+
 ![](https://i.imgur.com/GJpOk0N.png)
-</p>
+
 
 
 We want to help you stay organized and prep code for publication.
