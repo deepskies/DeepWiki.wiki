@@ -6,6 +6,12 @@ Why? They ...
 
 You’ll want at least one distinct virtual environment for each project. You might have one for each major result milestone.
 
+
+
+
+
+
+
 # Poetry 
 Our preferred method! 
 
