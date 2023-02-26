@@ -1,8 +1,6 @@
 Welcome to the DeepWiki!
 
-This wiki aims to provide structure and recommendations to help people write better code, especially for science-related applications. 
-
-First off it’s important to remember that ...
+This wiki aims to provide structure and recommendations to help people write better code, especially for science-related applications. First off it’s important to remember that ...
 
 
 ![](https://i.imgur.com/GJpOk0N.png)
