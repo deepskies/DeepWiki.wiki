@@ -20,7 +20,7 @@ Our preferred method!
 
 ## Quick How-To 
 
-`poetry shell` from within the package name, starts the shell (like source venv/bin/activate if you used a venv) 
+`poetry shell` from within the project directory, starts the shell (like source venv/bin/activate if you used a venv) 
 
 
 `poetry add packagename` i.e. `poetry add pandas`
