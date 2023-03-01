@@ -15,11 +15,20 @@ Chances are, there's something out there.
 > a. Commit periodically 
 > b. Perform code reviews as needed
 6. Adapt into scripts 
-a. 
 
-> b. 
+     a. Follow the outlines in `Tool Workflow - Basic Workflow - Section N`
 
-## <Specific Workflow> 
+7. Iterate on results until you are satisfied with the final results 
+8. Push up figures using the [showyourwork hook](link)
+9. Publish 
+
+    a. Finalize code in the repository
+
+    b. Upload data to Zenodo 
+
+    c. Submit paper to journal
+
+## <Specific Workflow, Simulation maybe?> 
 
 
 # Tool Workflows
