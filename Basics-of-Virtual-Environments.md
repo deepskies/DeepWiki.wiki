@@ -70,11 +70,11 @@ Toml file - you can define where it pulls from to build dependencies. It can als
 * conda-forge is open source (not administered by Anaconda)
 * even miniconda is fairly “heavy” and the dependency solver takes O(10s) to run, so it’s not lightning speed
 
-<br />
-<br />
-# Mamba 
+
+# Mamba
 * Have you ever thought about installing conda and felt “wow, this just seems too heavy for me, the dependency solver sounds like it takes foreeeeever to run, and I really value open-source projects!”? Well mamba might be the solution for you!
 * mamba is a drop-in replacement for conda: you can start with `mamba install <package>`, for example, then create a venv with `mamba create -n <new name> jax numpy matplotlib`, and stay up-to-date with `mamba update --all`
-* there is an even lighter version called micromamba. It’s self-contained. The dependency solver is lightning-fast. It’s, uh, “currently experimental”, so maybe don’t rely on it? https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html
+* there is an even lighter version called micromamba. It’s self-contained. The dependency solver is lightning-fast. It’s, uh, “currently experimental”, so maybe don’t rely on it? 
+* [Mamba and micromamba docs are found here](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html)
 
 
