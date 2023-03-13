@@ -77,7 +77,7 @@ When run, even though there's no execution code, just a single import statement,
 
 ## Tested
 
-* Your code should...work. Not the first time its written for sure, but when released to the world, there needs to be checks in place that make sure it does what it says it does. This is where (unit tests)[https://github.com/deepskies/DeepWiki/wiki/Unit-Testing] come in.
+* Your code should...work. Not the first time its written for sure, but when released to the world, there needs to be checks in place that make sure it does what it says it does. This is where [unit tests](https://github.com/deepskies/DeepWiki/wiki/Unit-Testing) come in.
 * Unit tests take individual piece of code, and test it in various circumstances. They should cover the majority of possibilities for how your code will be run. 
 * Because python is not a compiled language, just running your code is not making sure every part of it works. Unit tests should cover each part of your if/else loops, and check that errors are thrown that are expected to be thrown, and any intended behavior is working as described. 
 * A good way to start writing test cases is to think about how your code fits together, and write a function that checks that steps between each section and verifies that what you think is happening is actually happening. 
