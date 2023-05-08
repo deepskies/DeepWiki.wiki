@@ -1,53 +1,62 @@
-https://docs.google.com/document/d/1lq98Ry8SJlgZM06eC1qzAweqN11gXOeTRAya8HBD_R4/edit#
+[//]: # from the google doc link 
+
+[//]: https://docs.google.com/document/d/1lq98Ry8SJlgZM06eC1qzAweqN11gXOeTRAya8HBD_R4/edit# 
+
+[//]: Guide to RCC Computing
+
+[//]: [Getting a New Account](https://docs.google.com/document/d/1lq98Ry8SJlgZM06eC1qzAweqN11gXOeTRAya8HBD_R4/edit#heading=h.tnepm4q9fyi6)
+
+[//]: [Logging In](https://docs.google.com/document/d/1lq98Ry8SJlgZM06eC1qzAweqN11gXOeTRAya8HBD_R4/edit#heading=h.bh7lqqhlqs9s)
+
+[//]: [Using it](https://docs.google.com/document/d/1lq98Ry8SJlgZM06eC1qzAweqN11gXOeTRAya8HBD_R4/edit#heading=h.72r5fhr0w39d)
+
+[//]: [Git Repositories](https://docs.google.com/document/d/1lq98Ry8SJlgZM06eC1qzAweqN11gXOeTRAya8HBD_R4/edit#heading=h.isigv7jp5xrs)
 
 
-Guide to RCC Computing
+# Getting a New Account
 
-[Getting a New Account](https://docs.google.com/document/d/1lq98Ry8SJlgZM06eC1qzAweqN11gXOeTRAya8HBD_R4/edit#heading=h.tnepm4q9fyi6)
-[Logging In](https://docs.google.com/document/d/1lq98Ry8SJlgZM06eC1qzAweqN11gXOeTRAya8HBD_R4/edit#heading=h.bh7lqqhlqs9s)
-[Using it](https://docs.google.com/document/d/1lq98Ry8SJlgZM06eC1qzAweqN11gXOeTRAya8HBD_R4/edit#heading=h.72r5fhr0w39d)
-[Git Repositories](https://docs.google.com/document/d/1lq98Ry8SJlgZM06eC1qzAweqN11gXOeTRAya8HBD_R4/edit#heading=h.isigv7jp5xrs)
+Go to the [RCC Website Link](https://rcc.uchicago.edu/accounts-allocations/general-user-account-request) for getting a new account.
 
+Answers to their questions are here:
+1. Principal Investigator account name (probably pi-CNetID): `pi-nord.` 
+1. software and system tools that you anticipate using for computational research at the RCC: `scientific python and deep learning codebases`
+1.  A brief summary of your work that will use RCC resources: `We will perform research at the intersection of physics, cosmology, and artificial intelligence.`
 
+Updating (not sure what this is)
 
-Getting a New Account
-Getting a new account https://rcc.uchicago.edu/accounts-allocations/general-user-account-request 
-Principal Investigator account name (probably pi-CNetID): 
-pi-nord. 
-The software and system tools that you anticipate using for computational research at the RCC: 
-We will use scientific python and deep learning codebases.
-A brief summary of your work that will use RCC resources: We will perform research at the intersection of physics, cosmology, and artificial intelligence.
-Updating 
+# Logging In
 
-Logging In
-Log in with SSH at the command line propmpt,  
-ssh <cnetid>@midway2.rcc.uchicago.edu. ) 
-You will be required to authenticate with multi-fac authentication to log in.
-when the Duo app pings on your phone every time you want to log into any UChicago site. 
-RCC often changes its ip address, which may cause errors on your local machine. We recommend creating an alias on  your local machine to simplify your login (on mac, this will go into ~/.bash_profile) :
-alias sshrcc='> ~/.ssh/known_hosts; ssh midway2.rcc.uchicago.edu'
-(this should be one line )
-Now, to log in from your command line, type:;
-Sshrcc
-Choosing a compute node
-ssh [midway2.rcc.uchicago.edu](http://midway2.rcc.uchicago.edu/)
-ssh [midway2-login1.rcc.uchicago.edu](http://midway2-login1.rcc.uchicago.edu/)
-ssh [midway2-login2.rcc.uchicago.edu](http://midway2-login2.rcc.uchicago.edu/)
-but 
-ssh [midway2-login3.rcc.uchicago.edu](http://midway2-login3.rcc.uchicago.edu/)
-failed.
+1. Log in with SSH at the command line propmpt,  
+`ssh <cnetid>@midway2.rcc.uchicago.edu.`  
+1. You will be required to authenticate with multi-fac authentication to log in. When the Duo app pings on your phone every time you want to log into any UChicago site.
+1. RCC often changes its IP address, which may cause errors on your local machine. We recommend creating an alias on  your local machine to simplify your login (on a Mac, this will go into `~/.bash_profile`) :
+1. `alias sshrcc='> ~/.ssh/known_hosts; ssh midway2.rcc.uchicago.edu'`
+1. (this should be one line )
+1. Now, to log in from your command line, type:
+1. `sshrcc`
 
+# Choosing a compute node.
 
-My interpretation is that 
-ssh [midway2.rcc.uchicago.edu](http://midway2.rcc.uchicago.edu/)
-is the "most robust" way (eg it assigns you to the less-used node if they're both up, or it assigns you to the live one if one is down), but I'm kind of guessing about that
+## Login Nodes
+
+These work:
+1. `ssh [midway2.rcc.uchicago.edu](http://midway2.rcc.uchicago.edu/)` Use this are your default
+1. `ssh [midway2-login1.rcc.uchicago.edu](http://midway2-login1.rcc.uchicago.edu/)`
+1. `ssh [midway2-login2.rcc.uchicago.edu](http://midway2-login2.rcc.uchicago.edu/)`
+
+This one failed
+1. `ssh [midway2-login3.rcc.uchicago.edu](http://midway2-login3.rcc.uchicago.edu/)`
+
+Use this as your default:
+* ssh [midway2.rcc.uchicago.edu](http://midway2.rcc.uchicago.edu/)
+* It is the most robust way, because it assigns you to the least-used node if they're both up, or it assigns you to the live one if one is down. This is our best interpretation of the situation. We haven't confirmed with RCC staff.
 those are login nodes -- you always login to a login node. You can launch a compute node from the login node -- the most common (and easiest) way is by running sinteractive (with optional flags as described on their website)
 running with a gpu would presumably require a flag along with sinteractive, but it might be possible to invoke it from the compute node -- I'll look into this now
 from sinteractive --help I see that the flag you can use for a gpu is --gres=gpu:1
 (the full list of flag options is given at sbatch --help, gres is "generic resources")
 
 
-Using it 
+# Using it 
 basic functionality is described [here](https://rcc.uchicago.edu/docs/using-midway/index.html).
 Create a .bash_profile and add the following. This will allow modules to be automatically loaded when you login. I also always load tmux in case I wind up running a job for longer than I want to remain actively logged in.
 module load tmux
@@ -77,7 +86,7 @@ Copy and paste one of the urls from the first part (presumably the one following
 
 
 
-Jupyter notebook from a login node on midway2
+## Jupyter notebook from a login node on midway2
 
 first terminal window
 $ >> after logging into a login
@@ -124,20 +133,20 @@ but if kicpaa is your primary affiliation (rather than pinord) it might work wit
 I think you have to name one account at first and then you re-apply for the second time, but you list the first account on that application (there's a space to list existing account affiliations). Note that there’s a separate partition for the KICP/A&Ap GPU allotment – to access that, do sinteractive -p kicpaa-gpu -A kicpaa (different partition as above, but the same account name)
 
 
-Submitting Batch jobs
+## Submitting Batch jobs
 For submitting many different (``batch'') jobs, there’s a [guide here](https://rcc-uchicago.github.io/user-guide/midway23/midway_submitting_jobs/#batch-jobs) and lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). The basic structure is
 sbatch <file name>.sh <arguments>
 The file <file name>.sh can contain many different flags, so you might have to google around for the things that allow your code to run. For instance, to run on the kicpaa partition with the kicpaa account and passing two arguments, the contents would look like
 	#!/bin/bash
 
-#SBATCH --job-name=Hruns
-#SBATCH --time=02:00:00
-#SBATCH --account=kicpaa
-#SBATCH --partition=kicpaa
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=1
-#SBATCH --cpus-per-task=1
-#SBATCH --mem-per-cpu=12G
+`#SBATCH --job-name=Hruns`
+`#SBATCH --time=02:00:00`
+`#SBATCH --account=kicpaa`
+`#SBATCH --partition=kicpaa`
+`#SBATCH --nodes=1`
+`#SBATCH --ntasks-per-node=1`
+`#SBATCH --cpus-per-task=1`
+`#SBATCH --mem-per-cpu=12G`
 
 python <python script>.py $1 $2
 and the two arguments get passed to <python script>.py via sys.argv (for example). With these tools, you iterate over the two arguments from 10 to 15 and 0 to 5, respectively, with
@@ -145,15 +154,17 @@ and the two arguments get passed to <python script>.py via sys.argv (for example
 although maybe SLURM doesn’t want to dispatch that many independent jobs. An alternative would be to use the array flag of sbatch and instead <file name>.sh looks like
 	#!/bin/bash
 
-#SBATCH --job-name=Hruns
-#SBATCH --time=02:00:00
-#SBATCH --array=10-15
-#SBATCH --account=kicpaa
-#SBATCH --partition=kicpaa
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-node=1
-#SBATCH --cpus-per-task=1
-#SBATCH --mem-per-cpu=12G
+`#SBATCH --job-name=Hruns`
+
+`#SBATCH --time=02:00:00`
+
+`#SBATCH --array=10-15`
+`#SBATCH --account=kicpaa`
+`#SBATCH --partition=kicpaa`
+`#SBATCH --nodes=1`
+`#SBATCH --ntasks-per-node=1`
+`#SBATCH --cpus-per-task=1`
+`#SBATCH --mem-per-cpu=12G`
 
 python <python script>.py $SLURM_ARRAY_TASK_ID $1
 and then you would call
