@@ -63,10 +63,17 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 
 # Usage
 
-1. basic functionality is described [here](https://rcc.uchicago.edu/docs/using-midway/index.html).
+basic functionality is described [here](https://rcc-uchicago.github.io/user-guide/).
+
+RCC recommends using `sinteractive` most of the time. To use a CPU, that takes the form of
+`sinteractive -A kicpaa -p kicpaa`
+but if `kicpaa` is your primary affiliation (rather than `pinord`) it might work without the flags.
+
+There is a separate partition for the KICP/A&Ap GPU allotment – to access that, do `sinteractive -p kicpaa-gpu -A kicpaa` -- *different partition as above, but the same account name*
+
 
 ## Bash profile
-1. Create a .bash_profile in your home directory on RCC and add any commands you want to run by default immediately upon logging in 
+1. Create a `.bash_profile` in your home directory on RCC and add any commands you want to run by default immediately upon logging in 
 1. I always load tmux in case I wind up running a job for longer than I want to remain actively logged in, so I include `module load tmux`
 1. I also activate a virtual environment (described more below) with `source activate <env_name>`
 
@@ -90,58 +97,7 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 
 ## Notebooks 
 
-### Notes
-
-there is a guide for running Jupyter notebooks on RCC now [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks). We reproduce the instructions below. The `ssh` command includes some flags, which are:
-* -v verbose
-* -N Do not execute a remote command. This is useful for just forwarding ports. Refer to the description of SessionType in ssh_config(5) for details. (copied and pasted from `man ssh`)
-* -f Requests ssh to go to background just before command execution. This is useful if ssh is going to ask for passwords or passphrases, but the user wants it in the background (copied and pasted from `man ssh`)
-* -L Specifies that connections to the given TCP port or Unix socket on the local (client) host are to be forwarded to the given host and port, or Unix socket, on the remote side (copied and pasted from `man ssh`)
-
-
-
-### Jupyter notebook on a `login` node
-In the following, everything inside curly brackets `{}` will be user-specific
-
-1. Open a new terminal window
-1. `ssh` into RCC via a login node
-1. do each of the following commands in order (`$` means new line):
-```
-$ echo $HOSTNAME
-$ hostname -i
-$ source activate base
-$ which jupyter-notebook
-$ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip={output of hostname -i} --port 8111
-```
-the final numerals after `--port` are specified by you (by convention, this is 4 numerals starting with 8)
-1. Open a second terminal window and do `ssh -v -N -f -L 8111:{output of hostname -i}:8111 {your username}@{output of echo $HOSTNAME}`
-1. Open Web browser
-1. Go to `http://127.0.0.1:8111/?token=a862c6b01d52c87a4d99de994d63de4952f539e7cfb7a946` where the part after `?token=` will be generated in the first terminal window after you have run the `jupyter notebook --no-browser` command
-
-### Jupyter notebook on a compute node on midway2
-
-1. Open a new terminal on your local machine
-1. `ssh` into RCC via a login node
-1. run `sinteractive -p {partition name} -a {account name}`
-1. after your run starts, do
-```
-$ echo $HOSTNAME
-$ hostname -i
-$ source activate base
-$ which jupyter-notebook
-$ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip={output of hostname -i} --port 8112
-```
-1. Open second terminal window and do `ssh -v -N -f -L 8112:{output of hostname -i}:8112 {username}@{output of echo $HOSTNAME}`
-1. Open web browser
-1. Open this URL: `http://127.0.0.1:8112/?token=676d55820a2db23670c0e6c286bd3eb8f5401f2fe2bbb3bb` where the part after `?token=` will be generated in the first terminal window after you have run the `jupyter notebook --no-browser` command
-
-
-RCC recommends using `sinteractive` most of the time. To use a CPU, that takes the form of
-`sinteractive -A kicpaa -p kicpaa`
-but if `kicpaa` is your primary affiliation (rather than `pinord`) it might work without the flags.
-
-There is a separate partition for the KICP/A&Ap GPU allotment – to access that, do `sinteractive -p kicpaa-gpu -A kicpaa` -- *different partition as above, but the same account name*
-
+there is a guide for running Jupyter notebooks on RCC now [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks). Note that this differs if you are on [VPN](https://vpn.uchicago.edu) or not
 
 ## Submitting Batch jobs
 For submitting many different ("batch") jobs, there’s a [guide here](https://rcc-uchicago.github.io/user-guide/midway23/midway_submitting_jobs/#batch-jobs) and lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). The basic structure is
