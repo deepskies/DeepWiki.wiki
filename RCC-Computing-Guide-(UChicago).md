@@ -150,7 +150,7 @@ Note that there’s a separate partition for the KICP/A&Ap GPU allotment – to 
 For submitting many different ("batch") jobs, there’s a [guide here](https://rcc-uchicago.github.io/user-guide/midway23/midway_submitting_jobs/#batch-jobs) and lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). The basic structure is
 `sbatch <file name>.sh <arguments>`
 The file `<file name>.sh` can contain many different flags, so you might have to google around for the things that allow your code to run. For instance, to run on the `kicpaa` partition with the `kicpaa` account and passing two arguments, the contents would look like
-`
+```
 #!/bin/bash
 
 #SBATCH --job-name=Hruns
@@ -163,11 +163,11 @@ The file `<file name>.sh` can contain many different flags, so you might have to
 #SBATCH --mem-per-cpu=12G
 
 python <python script>.py $1 $2
-`
+```
 and the two arguments get passed to `<python script>.py` via `sys.argv` (for example). With these tools, you can iterate over the two arguments from 10 to 15 and 0 to 5, respectively, with
 	`for i in {0..5}; do for j in {10..15}; do sbatch <file name>.sh $j $i; done; done`
 This might be unnecessarily slow if SLURM doesn’t want to dispatch that many independent jobs. An alternative would be to use the `array` flag of sbatch and instead `<file name>.sh` looks like
-`
+```
 #!/bin/bash
 
 #SBATCH --job-name=Hruns
@@ -181,7 +181,7 @@ This might be unnecessarily slow if SLURM doesn’t want to dispatch that many i
 #SBATCH --mem-per-cpu=12G
 
 python <python script>.py $SLURM_ARRAY_TASK_ID $1
-`
+```
 and then you would call
 `for i in {0..5}; do sbatch <file name>.sh $i; done`
 These will result in the same output, but they are handled by the scheduler differently
@@ -190,8 +190,6 @@ These will result in the same output, but they are handled by the scheduler diff
 
 ## Notes
 1. Compute nodes aren't connected to the internet, so clone a git repo on the login node. 
-1. This requires github credentials every time you pull or push code. Using the SSH-based method below doesn’t work yet: 
-git clone git@github.com:<repo>.git
-
 1. Log into a login node
-1. git clone https://github.com/<repo>.git
+1. `git clone https://github.com/<repo>.git`
+1. provide your username and either your password (which you will need to reenter every time) or a token (as documented [by git here](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token))
