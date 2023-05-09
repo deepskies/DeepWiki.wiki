@@ -34,28 +34,24 @@ Answers to their questions are here:
 
 ***
 
-# Nodes
+#  Nodes
 
-1. `Login` nodes are ... -- you always login to a login node. 
-1. `Compute` node can be logged in from the from the login nodes -- the most common (and easiest) way is by running sinteractive (with optional flags as described on their website)
+1. `Login` nodes are your landing spot -- you always login to a login node. 
+1. `Compute` node can be logged in from the from the login nodes -- the most common (and easiest) way is by running `sinteractive` (with optional flags as described on their website)
 
 ## Login Nodes
 
 1. Functioning:
-    1. `sshrc midway2.rcc.uchicago.edu` [midway2.rcc.uchicago.edu](http://midway2.rcc.uchicago.edu/) Use this are your default
+    1. `sshrc midway2.rcc.uchicago.edu` [midway2.rcc.uchicago.edu](http://midway2.rcc.uchicago.edu/) Use this as your default
     1. `sshrc midway2-login1.rcc.uchicago.edu` [midway2-login1.rcc.uchicago.edu](http://midway2-login1.rcc.uchicago.edu/)
     1. `sshrc midway2-login2.rcc.uchicago.edu` [midway2-login2.rcc.uchicago.edu](http://midway2-login2.rcc.uchicago.edu/)
 1. Non-Functioning
     1. `sshrc midway2-login3.rcc.uchicago.edu` [midway2-login3.rcc.uchicago.edu](http://midway2-login3.rcc.uchicago.edu/)
+    1. `sshrc midway.rcc.uchicago.edu` [midway.rcc.uchicago.edu](http://midway.rcc.uchicago.edu/)
 
 ### Use this as your default:
 * `ssh midway2.rcc.uchicago.edu` [midway2.rcc.uchicago.edu](http://midway2.rcc.uchicago.edu/)
 * It is the most robust way, because it assigns you to the least-used node if they're both up, or it assigns you to the live one if one is down. This is our best interpretation of the situation. We haven't confirmed with RCC staff.
-
-**running with a gpu would presumably require a flag along with sinteractive, but it might be possible to invoke it from the compute node -- I'll look into this now**
-
-**from sinteractive --help I see that the flag you can use for a gpu is --gres=gpu:1**
-**(the full list of flag options is given at sbatch --help, gres is "generic resources")**
 
 
 &nbsp;
