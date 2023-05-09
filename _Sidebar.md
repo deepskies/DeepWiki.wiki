@@ -9,3 +9,10 @@
 1. DeepBench
 2. DeepGotData
 3. DeepUtils
+
+
+## Deepskies Computing
+1. RCC
+1. Wilson
+1. EAF
+1. 2080TI (coming soon)
