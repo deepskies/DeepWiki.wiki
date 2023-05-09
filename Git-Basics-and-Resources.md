@@ -11,37 +11,42 @@ Great info about branches: https://www.w3schools.com/git/git_branch.asp
 ## Basic commands 
 assuming you’re using a cli (command line interface, the terminal): 
 
-* `git init` <- Makes an empty .git file in your current directory, so your version history can start getting tracked for this repository. 
+*  Make an empty .git file in your current directory, so your version history can start getting tracked for this repository. 
+> `git init`
+
+*  Add the file to your records, or updates the version being tracked. Note that you can press tab to show what files match the path you’ve typed, and stop you from typing the full name forever
+> `git add [file path]`
+
+* Make your additions official. This can be undone or rollbacked easily, but if you never commit you can’t get back old work! Don’t be afraid to commit liberally. 
+> `git commit -m “Message”` 
+
+*  Put your work up on the remote repo (assumingly on github). If this fails, it will tell you the reason (most likely that you don’t have a remote repo set up. Be not afraid! You can add it with `git remote add [repo link]`)
+> `git push`
+
+* Pull (fetches) all files from the remote repo (github) and updates your local repository (on your computer). If you do not include the link, it will assume you are pulling from your pre-configured remote repo. Implies a connection to your current project, and that you may change it. 
+> `git pull [link]` 
+
+* Create a new folder that contains the pulled repo and all its own git history. It will do this in the directory you’re typing it from.
+> `git clone [link] `
+
+*  Create a new branch of the repo
+> `git branch [branch name]`
+
+*  Show you what branch you’re on and the other branches you can swap to locally. Does not show all the possible remote branches if you haven’t pulled them. 
+> `git branch`
+
+* Add everything from the selected branch to your current branch. 
+However, before you do this, you should consider why the merge is needed, and the things that will be impacted. I recommend instead of using this command, do merges using the web gui, so you can review the exact files impacted and add comments more easily. You can also add a reviewer on web, so they can take a look at what will be impacted. [Github’s documentation on the topic is here](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request)
+> `git merge [branch name]` 
 
 
-* `git add [file path]` <- Adds the file to your records, or updates the version being tracked. Note that you can press tab to show what files match the path you’ve typed, and stop you from typing the full name forever
 
+* Move you over to a branch branch. Does not take your work with you! Make sure you’ve committed. 
+> `git checkout [branch name]`
 
-* `git commit -m “Message”` <- Makes your additions official. This can be undone or rollbacked easily, but if you never commit you can’t get back old work! Don’t be afraid to commit liberally. 
+* See stuff like your working branch, the tracked files, the untracked files, the new changes, and things that will be added in your next commit. 
+> `git status `
 
-
-* `git push` <- Puts your work up on the remote repo (assumingly on github). If this fails, it will tell you the reason (most likely that you don’t have a remote repo set up. Be not afraid! You can add it with `git remote add [repo link]`)
-
-
-* `git pull [link]` <- Pulls (fetches) all files from the remote repo (github) and updates your local repository (on your computer). If you do not include the link, it will assume you are pulling from your pre-configured remote repo. Implies a connection to your current project, and that you may change it. 
-
-
-* `git clone [link] `<- Creates a new folder that contains the pulled repo and all its own git history. It will do this in the directory you’re typing it from.
-
-
-* `git branch [branch name]` <- creates a new branch of the repo
-* git branch ← shows you what branch you’re on and the other branches you can swap to locally. Does not show all the possible remote branches if you haven’t pulled them. 
-
-
-* `git merge [branch name]` <- Adds everything from the selected branch to your current branch. 
-However, before you do this, you should consider why the merge is needed, and the things that will be impacted. I recommend instead of using this command, do merges using the web gui, so you can review the exact files impacted and add comments more easily. You can also add a reviewer on web, so they can take a look at what will be impacted.
-
-
-Github’s documentation on the topic is here: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request
-
-
-* `git checkout [branch name]` <- Moves you over to this branch. Does not take your work with you! Make sure you’ve committed. 
-git status <- Tells you stuff like your working branch, the tracked files, the untracked files, the new changes, and things that will be added in your next commit. 
 
 # Best practices
 
