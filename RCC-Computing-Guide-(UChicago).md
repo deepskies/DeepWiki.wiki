@@ -65,16 +65,21 @@ I also always load tmux in case I wind up running a job for longer than I want t
 module load tmux
 
 ## Conda
-RCC [provides conda modules](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/).  Load the latest as of March 2023 with
-module load python/anaconda-2021.05
-RCC provides the following exhortation [here](https://rcc.uchicago.edu/docs/software/environments/python/index.html):
-Use 
-source activate
-Never use 
-conda init
-conda activate
-conda init has been known to break things like ThinLinc.
-Also relevant: see the second warning in this list of “mistakes to avoid” https://rcc-uchicago.github.io/user-guide/mistakes_to_avoid/list/
+
+### Notes
+1. RCC [provides conda modules](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/).  
+1. RCC provides the following exhortation [here](https://rcc.uchicago.edu/docs/software/environments/python/index.html):
+1. Also relevant: see the second warning in this list of “mistakes to avoid” https://rcc-uchicago.github.io/user-guide/mistakes_to_avoid/list/
+
+### Instructions
+1. Load the latest anaconda python: 
+`module load python/anaconda-2021.05` (as of March 2023)
+1. Use 
+    - `source activate`
+1. Never use 
+    - conda init (has been known to break things like ThinLinc.)
+    - conda activate
+
 
 ## Notebooks (explains examples below)
 in both cases, "first terminal window" means "on the cluster", and then it gives you a series of commands to run. 
