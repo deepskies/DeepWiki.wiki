@@ -4,7 +4,7 @@
 
 Go to the [RCC Website Link](https://rcc.uchicago.edu/accounts-allocations/general-user-account-request) to get a new account.
 
-Answers to their questions are here:
+Answers to the questions they will ask are:
 1. Principal Investigator account name (probably pi-CNetID): 
 `pi-nord.`
 1. software and system tools that you anticipate using for computational research at the RCC: 
@@ -192,3 +192,4 @@ Compute nodes aren't connected to the internet, so if you want to clone a github
 1. Login to a login node
 1. do `git clone https://github.com/<repo>.git`
 1. provide your username and either your password (which you will need to reenter every time) or a token (as documented [by git here](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token))
+1. if you need compilers to install a development package, RCC has `gcc`, though it must be loaded with `module load gcc`
