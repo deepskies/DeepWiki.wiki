@@ -147,41 +147,43 @@ Note that there’s a separate partition for the KICP/A&Ap GPU allotment – to 
 
 
 ## Submitting Batch jobs
-For submitting many different (``batch'') jobs, there’s a [guide here](https://rcc-uchicago.github.io/user-guide/midway23/midway_submitting_jobs/#batch-jobs) and lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). The basic structure is
-sbatch <file name>.sh <arguments>
-The file <file name>.sh can contain many different flags, so you might have to google around for the things that allow your code to run. For instance, to run on the kicpaa partition with the kicpaa account and passing two arguments, the contents would look like
-	#!/bin/bash
+For submitting many different ("batch") jobs, there’s a [guide here](https://rcc-uchicago.github.io/user-guide/midway23/midway_submitting_jobs/#batch-jobs) and lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). The basic structure is
+`sbatch <file name>.sh <arguments>`
+The file `<file name>.sh` can contain many different flags, so you might have to google around for the things that allow your code to run. For instance, to run on the `kicpaa` partition with the `kicpaa` account and passing two arguments, the contents would look like
+`
+#!/bin/bash
 
-`#SBATCH --job-name=Hruns`
-`#SBATCH --time=02:00:00`
-`#SBATCH --account=kicpaa`
-`#SBATCH --partition=kicpaa`
-`#SBATCH --nodes=1`
-`#SBATCH --ntasks-per-node=1`
-`#SBATCH --cpus-per-task=1`
-`#SBATCH --mem-per-cpu=12G`
+#SBATCH --job-name=Hruns
+#SBATCH --time=02:00:00
+#SBATCH --account=kicpaa
+#SBATCH --partition=kicpaa
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem-per-cpu=12G
 
 python <python script>.py $1 $2
-and the two arguments get passed to <python script>.py via sys.argv (for example). With these tools, you iterate over the two arguments from 10 to 15 and 0 to 5, respectively, with
-	for i in {0..5}; do for j in {10..15}; do sbatch <file name>.sh $j $i; done; done
-although maybe SLURM doesn’t want to dispatch that many independent jobs. An alternative would be to use the array flag of sbatch and instead <file name>.sh looks like
-	#!/bin/bash
+`
+and the two arguments get passed to `<python script>.py` via `sys.argv` (for example). With these tools, you can iterate over the two arguments from 10 to 15 and 0 to 5, respectively, with
+	`for i in {0..5}; do for j in {10..15}; do sbatch <file name>.sh $j $i; done; done`
+This might be unnecessarily slow if SLURM doesn’t want to dispatch that many independent jobs. An alternative would be to use the `array` flag of sbatch and instead `<file name>.sh` looks like
+`
+#!/bin/bash
 
-`#SBATCH --job-name=Hruns`
-
-`#SBATCH --time=02:00:00`
-
-`#SBATCH --array=10-15`
-`#SBATCH --account=kicpaa`
-`#SBATCH --partition=kicpaa`
-`#SBATCH --nodes=1`
-`#SBATCH --ntasks-per-node=1`
-`#SBATCH --cpus-per-task=1`
-`#SBATCH --mem-per-cpu=12G`
+#SBATCH --job-name=Hruns
+#SBATCH --time=02:00:00
+#SBATCH --array=10-15
+#SBATCH --account=kicpaa
+#SBATCH --partition=kicpaa
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem-per-cpu=12G
 
 python <python script>.py $SLURM_ARRAY_TASK_ID $1
+`
 and then you would call
-for i in {0..5}; do sbatch <file name>.sh $i; done
+`for i in {0..5}; do sbatch <file name>.sh $i; done`
 These will result in the same output, but they are handled by the scheduler differently
 
 # Using Git Repositories
