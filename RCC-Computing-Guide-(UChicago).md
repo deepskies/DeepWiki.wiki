@@ -56,10 +56,15 @@ Answers to their questions are here:
 
 # Using it 
 
-basic functionality is described [here](https://rcc.uchicago.edu/docs/using-midway/index.html).
-Create a .bash_profile and add the following. This will allow modules to be automatically loaded when you login. I also always load tmux in case I wind up running a job for longer than I want to remain actively logged in.
+1. basic functionality is described [here](https://rcc.uchicago.edu/docs/using-midway/index.html).
+
+## Bash profile
+1. Create a .bash_profile and add the following. 
+1. This will allow modules to be automatically loaded when you login. 
+I also always load tmux in case I wind up running a job for longer than I want to remain actively logged in.
 module load tmux
-Conda
+
+## Conda
 RCC [provides conda modules](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/).  Load the latest as of March 2023 with
 module load python/anaconda-2021.05
 RCC provides the following exhortation [here](https://rcc.uchicago.edu/docs/software/environments/python/index.html):
@@ -70,7 +75,8 @@ conda init
 conda activate
 conda init has been known to break things like ThinLinc.
 Also relevant: see the second warning in this list of “mistakes to avoid” https://rcc-uchicago.github.io/user-guide/mistakes_to_avoid/list/
-Notebooks (explains examples below)
+
+## Notebooks (explains examples below)
 in both cases, "first terminal window" means "on the cluster", and then it gives you a series of commands to run. 
 You'll use the output of echo $HOSTNAME when you login in "second terminal window", you'll use and hostname -i when you're telling jupyter the ip address to put the notebook at; you're also telling it a port to make it accessible from.
 Jupyter will give you some URLs that your notebook is accessible from
