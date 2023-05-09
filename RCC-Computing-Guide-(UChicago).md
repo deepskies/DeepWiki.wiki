@@ -12,6 +12,8 @@ Answers to their questions are here:
 1.  A brief summary of your work that will use RCC resources: 
 `We will perform research at the intersection of physics, cosmology, and artificial intelligence.`
 
+&nbsp;
+&nbsp;
 
 ***
 
@@ -26,6 +28,9 @@ Answers to their questions are here:
 1. add this line: `alias sshrcc='> ~/.ssh/known_hosts; ssh midway2.rcc.uchicago.edu'`
 1. save and exit the file.
 1. To test, type `sshrcc` at the command line
+
+&nbsp;
+&nbsp;
 
 ***
 
@@ -52,9 +57,13 @@ Answers to their questions are here:
 **from sinteractive --help I see that the flag you can use for a gpu is --gres=gpu:1**
 **(the full list of flag options is given at sbatch --help, gres is "generic resources")**
 
+
+&nbsp;
+&nbsp;
+
 ***
 
-# Using it 
+# Usage
 
 1. basic functionality is described [here](https://rcc.uchicago.edu/docs/using-midway/index.html).
 
@@ -81,60 +90,55 @@ module load tmux
     - conda activate
 
 
-## Notebooks (explains examples below)
-in both cases, "first terminal window" means "on the cluster", and then it gives you a series of commands to run. 
-You'll use the output of echo $HOSTNAME when you login in "second terminal window", you'll use and hostname -i when you're telling jupyter the ip address to put the notebook at; you're also telling it a port to make it accessible from.
-Jupyter will give you some URLs that your notebook is accessible from
-Then "second terminal window" means "on your laptop/home computer". 
-This tells you to ssh in with some flags (followed by your username), and the flags are:
--v verbose
--N Do not execute a remote command. This is useful for just forwarding ports. Refer to the description of SessionType in ssh_config(5) for details. (copied and pasted from man ssh)
--f Requests ssh to go to background just before command execution. This is useful if ssh is going to ask for passwords or passphrases, but the user wants it in the background (copied and pasted from man ssh)
--L Specifies that connections to the given TCP port or Unix socket on the local (client) host are to be forwarded to the given host and port, or Unix socket, on the remote side (copied and pasted from man ssh)
+## Notebooks 
+
+### Notes
+
+1. in both cases, "first terminal window" means "on the cluster", and then it gives you a series of commands to run. 
+1. You'll use the output of echo $HOSTNAME when you login in "second terminal window", you'll use and hostname -i when you're telling jupyter the ip address to put the notebook at; you're also telling it a port to make it accessible from.
+1. Jupyter will give you some URLs that your notebook is accessible from
+1. Then "second terminal window" means "on your laptop/home computer". 
+1. This tells you to ssh in with some flags (followed by your username), and the flags are:
+    - -v verbose
+    - -N Do not execute a remote command. This is useful for just forwarding ports. Refer to the description of SessionType in ssh_config(5) for details. (copied and pasted from man ssh)
+    - -f Requests ssh to go to background just before command execution. This is useful if ssh is going to ask for passwords or passphrases, but the user wants it in the background (copied and pasted from man ssh)
+    - -L Specifies that connections to the given TCP port or Unix socket on the local (client) host are to be forwarded to the given host and port, or Unix socket, on the remote side (copied and pasted from man ssh)
 <port from the first part>:<ip address from the first part>:<port from the first part>
 Copy and paste one of the urls from the first part (presumably the one following the pattern shown is best, but I think two of the ones it showed worked for me)
 
 
 
-## Jupyter notebook from a login node on midway2
+### Jupyter notebook on a `login` node
 
-first terminal window
-$ >> after logging into a login
-$ echo $HOSTNAME
-midway2-login1.rcc.local
-$ hostname -i
-10.50.220.71
-$ source activate base
-$ which jupyter-notebook
-/scratch/midway2/pcarbo/miniconda3/bin/jupyter-notebook
-$ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip=10.50.220.71 --port 8111
+These are examples with expected results. It assumes login node is `midway2`.
 
-second terminal window
-ssh -v -N -f -L 8111:10.50.220.71:8111 pcarbo@midway2-login1.rcc.uchicago.edu
+1. Open first terminal window 
+1. log into login node.
+1. $ echo $HOSTNAME: midway2-login1.rcc.local
+1. $ hostname -i: 10.50.220.71
+1. $ source activate base
+1. $ which jupyter-notebook: /scratch/midway2/pcarbo/miniconda3/bin/jupyter-notebook
+1. $ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip=10.50.220.71 --port 8111
+1. Open second terminal window
+1. `ssh -v -N -f -L 8111:10.50.220.71:8111 pcarbo@midway2-login1.rcc.uchicago.edu`
+1. Open Web browser
+1. Go to `http://127.0.0.1:8111/?token=a862c6b01d52c87a4d99de994d63de4952f539e7cfb7a946`
 
-Web browser
-http://127.0.0.1:8111/?token=a862c6b01d52c87a4d99de994d63de4952f539e7cfb7a946
+### Jupyter notebook on a compute node on midway2
 
-Jupyter notebook from a compute node on midway2
-
-first terminal window
-$ >> after logging into a login$ >> after logging into a login
-$ sinteractive -p broadwl [partition name]
-$ >> after logging into a compute node from a login node
-$ echo $HOSTNAME
-midway2-0300
-$ hostname -i
-10.50.222.44
-$ source activate base
-$ which jupyter-notebook
-/scratch/midway2/pcarbo/miniconda3/bin/jupyter-notebook
-$ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip=10.50.222.44 --port 8112
-
-second terminal window
-ssh -v -N -f -L 8112:10.50.222.44:8112 pcarbo@midway2-login1.rcc.uchicago.edu
-
-Web browser
-http://127.0.0.1:8112/?token=676d55820a2db23670c0e6c286bd3eb8f5401f2fe2bbb3bb
+1. Open the first terminal on your local machine
+1. $ >> after logging into a login$ >> after logging into a login
+1. $ sinteractive -p broadwl [partition name]
+1. log into a compute node
+1. $ echo $HOSTNAME midway2-0300
+1. $ hostname -i 10.50.222.44
+1. source activate base
+1. which jupyter-notebook /scratch/midway2/pcarbo/miniconda3/bin/jupyter-notebook
+1. jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip=10.50.222.44 --port 8112
+1. Open second terminal window
+1. ssh -v -N -f -L 8112:10.50.222.44:8112 pcarbo@midway2-login1.rcc.uchicago.edu
+1. Open web browser
+1. Open this URL: http://127.0.0.1:8112/?token=676d55820a2db23670c0e6c286bd3eb8f5401f2fe2bbb3bb
 
 
 RCC recommends using sinteractive most of the time. For me, that takes the form of
@@ -181,8 +185,12 @@ and then you would call
 for i in {0..5}; do sbatch <file name>.sh $i; done
 These will result in the same output, but they are handled by the scheduler differently
 
-Git Repositories
-Compute nodes aren't connected to the internet, so clone a git repo on the login node. 
-git clone https://github.com/<repo>.git
-This requires github credentials every time you pull or push code. Using the SSH-based method below doesn’t work yet: 
+# Using Git Repositories
+
+## Notes
+1. Compute nodes aren't connected to the internet, so clone a git repo on the login node. 
+1. This requires github credentials every time you pull or push code. Using the SSH-based method below doesn’t work yet: 
 git clone git@github.com:<repo>.git
+
+1. Log into a login node
+1. git clone https://github.com/<repo>.git
