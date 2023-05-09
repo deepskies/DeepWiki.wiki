@@ -13,6 +13,9 @@ Answers to their questions are here:
 `We will perform research at the intersection of physics, cosmology, and artificial intelligence.`
 
 
+***
+
+
 # Logging In
 
 1. Log in with SSH at the command line propmpt,  
@@ -24,8 +27,10 @@ Answers to their questions are here:
 1. save and exit the file.
 1. To test, type `sshrcc` at the command line
 
+***
 
 # Nodes
+
 1. `Login` nodes are ... -- you always login to a login node. 
 1. `Compute` node can be logged in from the from the login nodes -- the most common (and easiest) way is by running sinteractive (with optional flags as described on their website)
 
@@ -47,8 +52,10 @@ Answers to their questions are here:
 **from sinteractive --help I see that the flag you can use for a gpu is --gres=gpu:1**
 **(the full list of flag options is given at sbatch --help, gres is "generic resources")**
 
+***
 
 # Using it 
+
 basic functionality is described [here](https://rcc.uchicago.edu/docs/using-midway/index.html).
 Create a .bash_profile and add the following. This will allow modules to be automatically loaded when you login. I also always load tmux in case I wind up running a job for longer than I want to remain actively logged in.
 module load tmux
