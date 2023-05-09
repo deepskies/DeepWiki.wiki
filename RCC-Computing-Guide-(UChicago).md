@@ -24,7 +24,7 @@ Answers to their questions are here:
 `ssh <cnetid>@midway2.rcc.uchicago.edu.`  
 1. You will be required to authenticate with multi-fac authentication to log in. When the Duo app pings on your phone every time you want to log into any UChicago site.
 1. RCC often changes its IP address, which may cause errors on your local machine. We recommend creating an alias on  your local machine to simplify your login:
-1. Open your `~/.bash_profile`
+1. locally open your `~/.bash_profile`
 1. add this line: `alias sshrcc='> ~/.ssh/known_hosts; ssh midway2.rcc.uchicago.edu'`
 1. save and exit the file.
 1. To test, type `sshrcc` at the command line
@@ -37,7 +37,7 @@ Answers to their questions are here:
 #  Nodes
 
 1. `Login` nodes are your landing spot -- you always login to a login node. 
-1. `Compute` node can be logged in from the from the login nodes -- the most common (and easiest) way is by running `sinteractive` (with optional flags as described on their website)
+1. `Compute` node can be accessed from the login nodes -- the most common (and easiest) way is by running `sinteractive` (with optional flags as described on the RCC website)
 
 ## Login Nodes
 
@@ -64,7 +64,7 @@ Answers to their questions are here:
 1. basic functionality is described [here](https://rcc.uchicago.edu/docs/using-midway/index.html).
 
 ## Bash profile
-1. Create a .bash_profile and add the following. 
+1. Create a .bash_profile in your home directory on RCC and add any commands you want to run 
 1. This will allow modules to be automatically loaded when you login. 
 I also always load tmux in case I wind up running a job for longer than I want to remain actively logged in.
 module load tmux
@@ -73,8 +73,8 @@ module load tmux
 
 ### Notes
 1. RCC [provides conda modules](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/).  
-1. RCC provides the following exhortation [here](https://rcc.uchicago.edu/docs/software/environments/python/index.html):
-1. Also relevant: see the second warning in this list of “mistakes to avoid” https://rcc-uchicago.github.io/user-guide/mistakes_to_avoid/list/
+1. RCC prefers `source activate <env_name>` as described [here](https://rcc.uchicago.edu/docs/software/environments/python/index.html):
+1. For guidance on creating virtual environments, see the second warning in this [list of “mistakes to avoid”](https://rcc-uchicago.github.io/user-guide/mistakes_to_avoid/list/)
 
 ### Instructions
 1. Load the latest anaconda python: 
