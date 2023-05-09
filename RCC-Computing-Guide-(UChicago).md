@@ -12,6 +12,8 @@ Answers to their questions are here:
 1.  A brief summary of your work that will use RCC resources: 
 `We will perform research at the intersection of physics, cosmology, and artificial intelligence.`
 
+If you want multiple accounts, apply as above and then re-apply for the second time, including the first account on that application (there's a space to list existing account affiliations).
+
 &nbsp;
 &nbsp;
 
@@ -90,12 +92,7 @@ Answers to their questions are here:
 
 ### Notes
 
-there is a guide for running Jupyter notebooks on RCC now [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks)
-1. in both cases, "first terminal window" means "on the cluster", and then it gives you a series of commands to run. 
-1. You'll use the output of echo $HOSTNAME when you login in "second terminal window", you'll use and hostname -i when you're telling jupyter the ip address to put the notebook at; you're also telling it a port to make it accessible from.
-1. Jupyter will give you some URLs that your notebook is accessible from
-1. Then "second terminal window" means "on your laptop/home computer". 
-1. This tells you to ssh in with some flags (followed by your username), and the flags are:
+there is a guide for running Jupyter notebooks on RCC now [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks). This tells you to ssh in with some flags (followed by your username), and the flags are:
     - -v verbose
     - -N Do not execute a remote command. This is useful for just forwarding ports. Refer to the description of SessionType in ssh_config(5) for details. (copied and pasted from man ssh)
     - -f Requests ssh to go to background just before command execution. This is useful if ssh is going to ask for passwords or passphrases, but the user wants it in the background (copied and pasted from man ssh)
@@ -106,11 +103,11 @@ Copy and paste one of the urls from the first part (presumably the one following
 
 
 ### Jupyter notebook on a `login` node
+In the following, everything inside curly brackets `{}` will be user-specific
 
-These are examples with expected results. It assumes login node is `midway2`.
-
-1. Open first terminal window 
-1. log into login node and do the following (`$` means new line):
+1. Open a new terminal window
+1. `ssh` into RCC via a login node
+1. do each of the following commands in order (`$` means new line):
 ```
 $ echo $HOSTNAME
 $ hostname -i
@@ -118,16 +115,15 @@ $ source activate base
 $ which jupyter-notebook
 $ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip={output of hostname -i} --port 8111
 ```
-1. where the final numerals after `--port` are specified by you (by convention, this is 4 numerals starting with 8)
-
-1. Open second terminal window and do `ssh -v -N -f -L 8111:{output of hostname -i}:8111 {your username}@{output of echo $HOSTNAME}`
+the final numerals after `--port` are specified by you (by convention, this is 4 numerals starting with 8)
+1. Open a second terminal window and do `ssh -v -N -f -L 8111:{output of hostname -i}:8111 {your username}@{output of echo $HOSTNAME}`
 1. Open Web browser
 1. Go to `http://127.0.0.1:8111/?token=a862c6b01d52c87a4d99de994d63de4952f539e7cfb7a946` where the part after `?token=` will be generated in the first terminal window after you have run the `jupyter notebook --no-browser` command
 
 ### Jupyter notebook on a compute node on midway2
 
-1. Open the first terminal on your local machine
-1. `ssh` in
+1. Open a new terminal on your local machine
+1. `ssh` into RCC via a login node
 1. run `sinteractive -p {partition name} -a {account name}`
 1. after your run starts, do
 ```
@@ -136,10 +132,8 @@ $ hostname -i
 $ source activate base
 $ which jupyter-notebook
 $ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip={output of hostname -i} --port 8112
-
-1. Open second terminal window
-1. do `ssh -v -N -f -L 8112:{output of hostname -i}:8112 {username}@{output of echo $HOSTNAME}`
-
+```
+1. Open second terminal window and do `ssh -v -N -f -L 8112:{output of hostname -i}:8112 {username}@{output of echo $HOSTNAME}`
 1. Open web browser
 1. Open this URL: `http://127.0.0.1:8112/?token=676d55820a2db23670c0e6c286bd3eb8f5401f2fe2bbb3bb` where the part after `?token=` will be generated in the first terminal window after you have run the `jupyter notebook --no-browser` command
 
@@ -147,8 +141,6 @@ $ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip={output
 RCC recommends using `sinteractive` most of the time. To use a CPU, that takes the form of
 `sinteractive -A kicpaa -p kicpaa`
 but if `kicpaa` is your primary affiliation (rather than `pinord`) it might work without the flags.
-
-You have to name one account at first and then you re-apply for the second time, but you list the first account on that application (there's a space to list existing account affiliations).
 
 There is a separate partition for the KICP/A&Ap GPU allotment – to access that, do `sinteractive -p kicpaa-gpu -A kicpaa` -- *different partition as above, but the same account name*
 
