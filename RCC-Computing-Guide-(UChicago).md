@@ -74,7 +74,7 @@ Answers to their questions are here:
 1. RCC uses `conda` for package management
 1. RCC [provides many prebuilt conda modules](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/).  
 1. For guidance on creating virtual environments, see the second warning in this [list of “mistakes to avoid”](https://rcc-uchicago.github.io/user-guide/mistakes_to_avoid/list/)
-1. After creating a virtual environment named `env_name`, RCC prefers `source activate <env_name>` as described [here](https://rcc.uchicago.edu/docs/software/environments/python/index.html):
+1. After creating a virtual environment named `env_name`, RCC prefers `source activate <env_name>` as described [here](https://rcc.uchicago.edu/docs/software/environments/python/index.html)
 
 ### Instructions
 1. Load the latest anaconda python: 
@@ -90,6 +90,7 @@ Answers to their questions are here:
 
 ### Notes
 
+there is a guide for running Jupyter notebooks on RCC now [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks)
 1. in both cases, "first terminal window" means "on the cluster", and then it gives you a series of commands to run. 
 1. You'll use the output of echo $HOSTNAME when you login in "second terminal window", you'll use and hostname -i when you're telling jupyter the ip address to put the notebook at; you're also telling it a port to make it accessible from.
 1. Jupyter will give you some URLs that your notebook is accessible from
@@ -189,7 +190,7 @@ These will result in the same output, but they are handled by the scheduler diff
 # Using Git Repositories
 
 ## Notes
-1. Compute nodes aren't connected to the internet, so clone a git repo on the login node. 
-1. Log into a login node
-1. `git clone https://github.com/<repo>.git`
+Compute nodes aren't connected to the internet, so if you want to clone a github repository do so on the login node. 
+1. Login to a login node
+1. do `git clone https://github.com/<repo>.git`
 1. provide your username and either your password (which you will need to reenter every time) or a token (as documented [by git here](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token))
