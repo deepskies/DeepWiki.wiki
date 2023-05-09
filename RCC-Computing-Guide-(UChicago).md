@@ -64,17 +64,17 @@ Answers to their questions are here:
 1. basic functionality is described [here](https://rcc.uchicago.edu/docs/using-midway/index.html).
 
 ## Bash profile
-1. Create a .bash_profile in your home directory on RCC and add any commands you want to run 
-1. This will allow modules to be automatically loaded when you login. 
-I also always load tmux in case I wind up running a job for longer than I want to remain actively logged in.
-module load tmux
+1. Create a .bash_profile in your home directory on RCC and add any commands you want to run by default immediately upon logging in 
+1. I always load tmux in case I wind up running a job for longer than I want to remain actively logged in, so I include `module load tmux`
+1. I also activate a virtual environment (described more below) with `source activate <env_name>`
 
 ## Conda
 
 ### Notes
-1. RCC [provides conda modules](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/).  
-1. RCC prefers `source activate <env_name>` as described [here](https://rcc.uchicago.edu/docs/software/environments/python/index.html):
+1. RCC uses `conda` for package management
+1. RCC [provides many prebuilt conda modules](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/).  
 1. For guidance on creating virtual environments, see the second warning in this [list of “mistakes to avoid”](https://rcc-uchicago.github.io/user-guide/mistakes_to_avoid/list/)
+1. After creating a virtual environment named `env_name`, RCC prefers `source activate <env_name>` as described [here](https://rcc.uchicago.edu/docs/software/environments/python/index.html):
 
 ### Instructions
 1. Load the latest anaconda python: 
@@ -137,10 +137,13 @@ These are examples with expected results. It assumes login node is `midway2`.
 1. Open this URL: http://127.0.0.1:8112/?token=676d55820a2db23670c0e6c286bd3eb8f5401f2fe2bbb3bb
 
 
-RCC recommends using sinteractive most of the time. For me, that takes the form of
-sinteractive -A kicpaa -p kicpaa
-but if kicpaa is your primary affiliation (rather than pinord) it might work without the flags.
-I think you have to name one account at first and then you re-apply for the second time, but you list the first account on that application (there's a space to list existing account affiliations). Note that there’s a separate partition for the KICP/A&Ap GPU allotment – to access that, do sinteractive -p kicpaa-gpu -A kicpaa (different partition as above, but the same account name)
+RCC recommends using sinteractive most of the time. For me to use a CPU, that takes the form of
+`sinteractive -A kicpaa -p kicpaa`
+but if `kicpaa` is your primary affiliation (rather than `pinord`) it might work without the flags.
+
+You have to name one account at first and then you re-apply for the second time, but you list the first account on that application (there's a space to list existing account affiliations).
+
+Note that there’s a separate partition for the KICP/A&Ap GPU allotment – to access that, do `sinteractive -p kicpaa-gpu -A kicpaa` -- *different partition as above, but the same account name*
 
 
 ## Submitting Batch jobs
