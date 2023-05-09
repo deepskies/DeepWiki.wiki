@@ -24,7 +24,7 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 
 1. Log in with SSH at the command line propmpt,  
 `ssh <cnetid>@midway2.rcc.uchicago.edu.`  
-1. You will be required to authenticate with multi-fac authentication to log in. When the Duo app pings on your phone every time you want to log into any UChicago site.
+1. You will be required to authenticate with multi-fac authentication to log in. The Duo app pings on your phone every time you want to log into any UChicago site.
 1. RCC often changes its IP address, which may cause errors on your local machine. We recommend creating an alias on  your local machine to simplify your login:
 1. locally open your `~/.bash_profile`
 1. add this line: `alias sshrcc='> ~/.ssh/known_hosts; ssh midway2.rcc.uchicago.edu'`
@@ -52,7 +52,7 @@ If you want multiple accounts, apply as above and then re-apply for the second t
     1. `midway.rcc.uchicago.edu` is decommissioned
 
 ### Use this as your default:
-* `ssh midway2.rcc.uchicago.edu` [midway2.rcc.uchicago.edu](http://midway2.rcc.uchicago.edu/)
+* `ssh midway2.rcc.uchicago.edu`
 * It is the most robust way, because it assigns you to the least-used node if they're both up, or it assigns you to the live one if one is down. This is our best interpretation of the situation. We haven't confirmed with RCC staff.
 
 
@@ -62,10 +62,9 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 ***
 
 # Usage
+functionality is described [in the user guide here](https://rcc-uchicago.github.io/user-guide/).
 
-basic functionality is described [here](https://rcc-uchicago.github.io/user-guide/).
-
-RCC recommends using `sinteractive` most of the time. To use a CPU, that takes the form of
+RCC recommends `sinteractive` for most use cases. To use a CPU, that takes the form of
 `sinteractive -A kicpaa -p kicpaa`
 but if `kicpaa` is your primary affiliation (rather than `pinord`) it might work without the flags.
 
@@ -81,7 +80,7 @@ There is a separate partition for the KICP/A&Ap GPU allotment – to access that
 
 ### Notes
 1. RCC uses `conda` for package management
-1. RCC [provides many prebuilt conda modules](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/).  
+1. RCC provides many [prebuilt conda modules](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/).  
 1. For guidance on creating virtual environments, see the second warning in this [list of “mistakes to avoid”](https://rcc-uchicago.github.io/user-guide/mistakes_to_avoid/list/)
 1. After creating a virtual environment named `env_name`, RCC prefers `source activate <env_name>` as described [here](https://rcc.uchicago.edu/docs/software/environments/python/index.html)
 
@@ -91,18 +90,18 @@ There is a separate partition for the KICP/A&Ap GPU allotment – to access that
 1. Use 
     - `source activate`
 1. Never use 
-    - conda init (has been known to break things like ThinLinc.)
-    - conda activate
+    - `conda init` (has been known to break things like `ThinLinc`.)
+    - `conda activate`
 
 
 ## Notebooks 
 
-there is a guide for running Jupyter notebooks on RCC now [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks). Note that this differs if you are on [VPN](https://vpn.uchicago.edu) or not
+there is a guide for running Jupyter notebooks on RCC [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks). Note that this differs if you are on [VPN](https://vpn.uchicago.edu) or not
 
 ## Submitting Batch jobs
 For submitting many different ("batch") jobs, there’s a [guide here](https://rcc-uchicago.github.io/user-guide/midway23/midway_submitting_jobs/#batch-jobs) and lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). The basic structure is
-`sbatch <file name>.sh <arguments>`
-The file `<file name>.sh` can contain many different flags, so you might have to google around for the things that allow your code to run. For instance, to run on the `kicpaa` partition with the `kicpaa` account and passing two arguments, the contents would look like
+`sbatch mybatchscript.sh <arguments>`
+The file `mybatchscript.sh` can contain many different flags, so you might have to google around for the things that allow your code to run. For instance, to run on the `kicpaa` partition with the `kicpaa` account and passing two arguments to a script `mypyscript.py`, the contents would look like
 ```
 #!/bin/bash
 
@@ -115,11 +114,10 @@ The file `<file name>.sh` can contain many different flags, so you might have to
 #SBATCH --cpus-per-task=1
 #SBATCH --mem-per-cpu=12G
 
-python <python script>.py $1 $2
+python mypyscript.py $1 $2
 ```
-and the two arguments get passed to `<python script>.py` via `sys.argv` (for example). With these tools, you can iterate over the two arguments from 10 to 15 and 0 to 5, respectively, with
-	`for i in {0..5}; do for j in {10..15}; do sbatch <file name>.sh $j $i; done; done`
-This might be unnecessarily slow if SLURM doesn’t want to dispatch that many independent jobs. An alternative would be to use the `array` flag of sbatch and instead `<file name>.sh` looks like
+and the two arguments get passed to `mypyscript.py` via `sys.argv` (for example). With these tools, you can iterate over the two arguments from 10 to 15 and 0 to 5, respectively, with `for i in {0..5}; do for j in {10..15}; do sbatch <file name>.sh $j $i; done; done`
+This might be unnecessarily slow if SLURM doesn’t want to dispatch that many independent jobs. An alternative would be to use the `array` flag of sbatch and instead `mybatchscript.sh` looks like
 ```
 #!/bin/bash
 
@@ -133,17 +131,17 @@ This might be unnecessarily slow if SLURM doesn’t want to dispatch that many i
 #SBATCH --cpus-per-task=1
 #SBATCH --mem-per-cpu=12G
 
-python <python script>.py $SLURM_ARRAY_TASK_ID $1
+python mypyscript.py $SLURM_ARRAY_TASK_ID $1
 ```
 and then you would call
-`for i in {0..5}; do sbatch <file name>.sh $i; done`
+`for i in {0..5}; do sbatch mybatchscript.sh $i; done`
 These will result in the same output, but they are handled by the scheduler differently
 
 # Using Git Repositories
 
 ## Notes
-Compute nodes aren't connected to the internet, so if you want to clone a github repository do so on the login node. 
+Compute nodes aren't connected to the internet, so if you want to clone a github repository hosted at `https://github.com/myrepo` do the following on the login node. 
 1. Login to a login node
-1. do `git clone https://github.com/<repo>.git`
+1. do `git clone https://github.com/myrepo.git`
 1. provide your username and either your password (which you will need to reenter every time) or a token (as documented [by git here](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token))
 1. if you need compilers to install a development package, RCC has `gcc`, though it must be loaded with `module load gcc`
