@@ -20,22 +20,31 @@ Our preferred method!
 
 ## Quick How-To 
 
-`poetry shell` from within the project directory, starts the shell (like source venv/bin/activate if you used a venv) 
+* From within the project directory, starts the shell (like source venv/bin/activate if you used a venv) 
+
+> poetry shell
+ 
+
+* Add dependency from pypi listing 
+
+> poetry add packagename
 
 
-`poetry add packagename` i.e. `poetry add pandas`
+* To add something via the git repo
+
+> poetry add git+https://github.com/whatever.git
 
 
-`poetry add git+https://github.com/whatever.git` To add something via the git repo. 
+*  If the project is private 
+
+> poetry config http-basic.DeepDance askdjf [your un] jksajdf [your private key]
 
 
-`poetry config http-basic.DeepDance askdjf [your un] jksajdf [your private key]` If the project is private 
+* Publish to pypi, if your publishing is set up. 
+
+> poetry publish -0.1.0
 
 
-Toml file - you can define where it pulls from to build dependencies. It can also become a requirements.txt, conda yml. 
-
-
-`poetry publish -0.1.0` → publishes to pypi, if your publishing is set up. 
 
 
 ## References
@@ -60,9 +69,30 @@ Toml file - you can define where it pulls from to build dependencies. It can als
 * `conda` is a package management system developed by a company called Anaconda, which is often in use on clusters but can also be used on a personal machine
 * you can install either the whole enchilada, called `anaconda`, or the, uh, miniature taco, called `miniconda` (which includes `pip` for sure, plus also I think `numpy`, `scipy`, and a few other essentials); they are [compared here](https://docs.conda.io/projects/conda/en/stable/user-guide/install/download.html#anaconda-or-miniconda), though at a debatably useful level of detail
 
+## Commands 
+* create a virtual environment  
+> conda create -n <name of new environment> {list of any packages you want to include from the get go} 
+
+
+* Add a package to your virtual env
+
+> conda install <package> 
+
+
+* Start a virtual env 
+
+> conda activate <env name> 
+
+
+* Leave a virtual env
+
+> conda deactivate
+
 ## Upsides 
-* easy package management – start with `conda install <package>` and it takes care of dependencies for you; keep updated with `conda update <package>` or, even more usefully once you have a robust environment in place, `conda update --all`
-* virtual environments are very easy – `conda create -n <name of new environment> {list of any packages you want to include from the get go}`
+* Very easy to start and operate
+* Ships with Anaconda, the most common python distribution
+
+
 
 ## Downsides 
 * it’s managed by a corporation (albeit one that operates on a freemium model, so you won’t have to pay to use it on your laptop)
