@@ -42,12 +42,12 @@ Answers to their questions are here:
 ## Login Nodes
 
 1. Functioning:
-    1. `sshrc midway2.rcc.uchicago.edu` [midway2.rcc.uchicago.edu](http://midway2.rcc.uchicago.edu/) Use this as your default
-    1. `sshrc midway2-login1.rcc.uchicago.edu` [midway2-login1.rcc.uchicago.edu](http://midway2-login1.rcc.uchicago.edu/)
-    1. `sshrc midway2-login2.rcc.uchicago.edu` [midway2-login2.rcc.uchicago.edu](http://midway2-login2.rcc.uchicago.edu/)
+    1. `ssh midway2.rcc.uchicago.edu` Use this as your default
+    1. `ssh midway2-login1.rcc.uchicago.edu` if you know you want to be on this particular node
+    1. `ssh midway2-login2.rcc.uchicago.edu` if you know you want to be on this particular node
 1. Non-Functioning
-    1. `sshrc midway2-login3.rcc.uchicago.edu` [midway2-login3.rcc.uchicago.edu](http://midway2-login3.rcc.uchicago.edu/)
-    1. `sshrc midway.rcc.uchicago.edu` [midway.rcc.uchicago.edu](http://midway.rcc.uchicago.edu/)
+    1. `midway2-login3.rcc.uchicago.edu` is not typically available
+    1. `midway.rcc.uchicago.edu` is decommissioned
 
 ### Use this as your default:
 * `ssh midway2.rcc.uchicago.edu` [midway2.rcc.uchicago.edu](http://midway2.rcc.uchicago.edu/)
@@ -110,41 +110,47 @@ Copy and paste one of the urls from the first part (presumably the one following
 These are examples with expected results. It assumes login node is `midway2`.
 
 1. Open first terminal window 
-1. log into login node.
-1. $ echo $HOSTNAME: midway2-login1.rcc.local
-1. $ hostname -i: 10.50.220.71
-1. $ source activate base
-1. $ which jupyter-notebook: /scratch/midway2/pcarbo/miniconda3/bin/jupyter-notebook
-1. $ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip=10.50.220.71 --port 8111
-1. Open second terminal window
-1. `ssh -v -N -f -L 8111:10.50.220.71:8111 pcarbo@midway2-login1.rcc.uchicago.edu`
+1. log into login node and do the following (`$` means new line):
+```
+$ echo $HOSTNAME
+$ hostname -i
+$ source activate base
+$ which jupyter-notebook
+$ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip={output of hostname -i} --port 8111
+```
+1. where the final numerals after `--port` are specified by you (by convention, this is 4 numerals starting with 8)
+
+1. Open second terminal window and do `ssh -v -N -f -L 8111:{output of hostname -i}:8111 {your username}@{output of echo $HOSTNAME}`
 1. Open Web browser
-1. Go to `http://127.0.0.1:8111/?token=a862c6b01d52c87a4d99de994d63de4952f539e7cfb7a946`
+1. Go to `http://127.0.0.1:8111/?token=a862c6b01d52c87a4d99de994d63de4952f539e7cfb7a946` where the part after `?token=` will be generated in the first terminal window after you have run the `jupyter notebook --no-browser` command
 
 ### Jupyter notebook on a compute node on midway2
 
 1. Open the first terminal on your local machine
-1. $ >> after logging into a login$ >> after logging into a login
-1. $ sinteractive -p broadwl [partition name]
-1. log into a compute node
-1. $ echo $HOSTNAME midway2-0300
-1. $ hostname -i 10.50.222.44
-1. source activate base
-1. which jupyter-notebook /scratch/midway2/pcarbo/miniconda3/bin/jupyter-notebook
-1. jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip=10.50.222.44 --port 8112
+1. `ssh` in
+1. run `sinteractive -p {partition name} -a {account name}`
+1. after your run starts, do
+```
+$ echo $HOSTNAME
+$ hostname -i
+$ source activate base
+$ which jupyter-notebook
+$ jupyter notebook --no-browser --ContentsManager.allow_hidden=True --ip={output of hostname -i} --port 8112
+
 1. Open second terminal window
-1. ssh -v -N -f -L 8112:10.50.222.44:8112 pcarbo@midway2-login1.rcc.uchicago.edu
+1. do `ssh -v -N -f -L 8112:{output of hostname -i}:8112 {username}@{output of echo $HOSTNAME}`
+
 1. Open web browser
-1. Open this URL: http://127.0.0.1:8112/?token=676d55820a2db23670c0e6c286bd3eb8f5401f2fe2bbb3bb
+1. Open this URL: `http://127.0.0.1:8112/?token=676d55820a2db23670c0e6c286bd3eb8f5401f2fe2bbb3bb` where the part after `?token=` will be generated in the first terminal window after you have run the `jupyter notebook --no-browser` command
 
 
-RCC recommends using sinteractive most of the time. For me to use a CPU, that takes the form of
+RCC recommends using `sinteractive` most of the time. To use a CPU, that takes the form of
 `sinteractive -A kicpaa -p kicpaa`
 but if `kicpaa` is your primary affiliation (rather than `pinord`) it might work without the flags.
 
 You have to name one account at first and then you re-apply for the second time, but you list the first account on that application (there's a space to list existing account affiliations).
 
-Note that there’s a separate partition for the KICP/A&Ap GPU allotment – to access that, do `sinteractive -p kicpaa-gpu -A kicpaa` -- *different partition as above, but the same account name*
+There is a separate partition for the KICP/A&Ap GPU allotment – to access that, do `sinteractive -p kicpaa-gpu -A kicpaa` -- *different partition as above, but the same account name*
 
 
 ## Submitting Batch jobs
