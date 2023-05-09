@@ -12,7 +12,7 @@
 
 
 ## Deepskies Computing
-1. RCC
+1. [Research Computing Center at UChicago](https://github.com/deepskies/DeepWiki/wiki/RCC-Computing-Guide-(UChicago))
 1. Wilson
 1. EAF
 1. 2080TI (coming soon)
