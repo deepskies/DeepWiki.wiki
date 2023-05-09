@@ -92,13 +92,11 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 
 ### Notes
 
-there is a guide for running Jupyter notebooks on RCC now [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks). This tells you to ssh in with some flags (followed by your username), and the flags are:
-    - -v verbose
-    - -N Do not execute a remote command. This is useful for just forwarding ports. Refer to the description of SessionType in ssh_config(5) for details. (copied and pasted from man ssh)
-    - -f Requests ssh to go to background just before command execution. This is useful if ssh is going to ask for passwords or passphrases, but the user wants it in the background (copied and pasted from man ssh)
-    - -L Specifies that connections to the given TCP port or Unix socket on the local (client) host are to be forwarded to the given host and port, or Unix socket, on the remote side (copied and pasted from man ssh)
-<port from the first part>:<ip address from the first part>:<port from the first part>
-Copy and paste one of the urls from the first part (presumably the one following the pattern shown is best, but I think two of the ones it showed worked for me)
+there is a guide for running Jupyter notebooks on RCC now [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks). We reproduce the instructions below. The `ssh` command includes some flags, which are:
+>    - -v verbose
+>     - -N Do not execute a remote command. This is useful for just forwarding ports. Refer to the description of SessionType in ssh_config(5) for details. (copied and pasted from `man ssh`)
+>     - -f Requests ssh to go to background just before command execution. This is useful if ssh is going to ask for passwords or passphrases, but the user wants it in the background (copied and pasted from `man ssh`)
+>     - -L Specifies that connections to the given TCP port or Unix socket on the local (client) host are to be forwarded to the given host and port, or Unix socket, on the remote side (copied and pasted from `man ssh`)
 
 
 
