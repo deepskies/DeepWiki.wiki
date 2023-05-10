@@ -22,16 +22,19 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 
 # Logging In
 
+## Instructions
 1. Log in with SSH at the command line,  
-`ssh sammcd@midway2.rcc.uchicago.edu`
-where `sammcd` is my cnetid
-(if the username on your computer is the same as your cnetid, you can simply do `ssh midway2.rcc.uchicago.edu` instead)
-1. You will be required to authenticate with multi-fac authentication to log in. The Duo app pings on your phone every time you want to log into any UChicago site.
-1. RCC often changes its IP address, which may cause errors on your local machine. We recommend creating an alias on  your local machine to simplify your login:
-1. locally open your `~/.bash_profile`
-1. add this line: `alias sshrcc='> ~/.ssh/known_hosts; ssh midway2.rcc.uchicago.edu'`
-1. save and exit the file.
-1. To test, type `sshrcc` at the command line
+`ssh <cnetid>@midway2.rcc.uchicago.edu`
+1. Authenticate your ID with the Duo multi-fac application (multi-fac authentication).  
+1. Create an alias on  your local machine to simplify your login:
+    1. Open `~/.bash_profile` locally (on your home machine).
+    1. add this line: `alias sshrcc='> ~/.ssh/known_hosts; ssh midway2.rcc.uchicago.edu'`
+    1. save and exit the file.
+    1. Test by typing `sshrcc` at the command line
+
+## Notes
+1. RCC often changes its IP address, which may cause errors on your local machine. This is why recommend creating the alias.
+1. if the username on your computer is the same as your cnetid, you can simply do `ssh midway2.rcc.uchicago.edu` instead)
 
 &nbsp;
 &nbsp;
