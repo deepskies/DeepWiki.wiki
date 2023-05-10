@@ -107,9 +107,18 @@ There is a separate partition for the KICP/A&Ap GPU allotment – to access that
 there is a guide for running Jupyter notebooks on RCC [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks). Note that this differs if you are on VPN or not.
 
 ## Submitting Batch jobs
-For submitting many different ("batch") jobs, there’s a [guide here](https://rcc-uchicago.github.io/user-guide/midway23/midway_submitting_jobs/#batch-jobs) and lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). The basic structure is
-`sbatch mybatchscript.sh <arguments>`
-The file `mybatchscript.sh` can contain many different flags, so you might have to google around for the things that allow your code to run. For instance, to run on the `kicpaa` partition with the `kicpaa` account and passing two arguments to a script `mypyscript.py`, the contents would look like
+
+### Notes:
+1. For submitting batch jobs, there’s a [guide](https://rcc-uchicago.github.io/user-guide/midway23/midway_submitting_jobs/#batch-jobs)
+1.  lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). 
+
+The basic approach is as follows
+1. Write a script: `mybatchscript.sh`
+2. Submit a script: `sbatch mybatchscript.sh <arguments>`
+
+
+The batch file can contain use different flags. For instance, to run on the `kicpaa` partition with the `kicpaa` account and passing two arguments to a script `mypyscript.py`, the contents would look like
+
 ```
 #!/bin/bash
 
