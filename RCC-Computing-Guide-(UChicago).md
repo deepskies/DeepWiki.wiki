@@ -1,14 +1,13 @@
-
-
 # Getting a New Account
 
-Go to the [RCC Website Link](https://rcc.uchicago.edu/accounts-allocations/general-user-account-request) to get a new account.
+Here, we show the link needed for signing for an account, and then the appropriate answers to each question in the application.
 
-Answers to the questions they will ask are:
+
+1. Go to the [RCC Website Link](https://rcc.uchicago.edu/accounts-allocations/general-user-account-request) to get a new account.
 1. Principal Investigator account name (probably pi-CNetID): 
 `pi-nord.`
 1. software and system tools that you anticipate using for computational research at the RCC: 
-`We will use scientific python and deep learning codebases.`
+`We will use scientific Python and deep learning codebases.`
 1.  A brief summary of your work that will use RCC resources: 
 `We will perform research at the intersection of physics, cosmology, and artificial intelligence.`
 
@@ -17,7 +16,6 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 &nbsp;
 &nbsp;
 
-***
 
 
 # Logging In
@@ -33,15 +31,16 @@ If you want multiple accounts, apply as above and then re-apply for the second t
     1. Test by typing `sshrcc` at the command line
 
 ## Notes
-1. RCC often changes its IP address, which may cause errors on your local machine. This is why recommend creating the alias.
-1. if the username on your computer is the same as your cnetid, you can simply do `ssh midway2.rcc.uchicago.edu` instead)
+1. RCC often changes its IP address, which may cause errors on your local machine. This is why we recommend creating the alias.
+1. `<cnetid>` is your UChicago username.
+1. if the username on your computer is the same as your `<cnetid>`, you can use `ssh midway2.rcc.uchicago.edu` instead.
 
 &nbsp;
 &nbsp;
 
 ***
 
-#  Nodes
+#  Nodes on RCC
 
 1. `Login` nodes are your landing spot -- you always login to a login node. 
 1. `Compute` node can be accessed from the login nodes -- the most common (and easiest) way is by running `sinteractive` (with optional flags as described on the RCC website)
