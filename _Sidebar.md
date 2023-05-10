@@ -12,7 +12,7 @@
 
 
 ## Deepskies Computing
-1. [Research Computing Center at UChicago](https://github.com/deepskies/DeepWiki/wiki/RCC-Computing-Guide-(UChicago))
+1. [Research Computing Center (UChicago)](https://github.com/deepskies/DeepWiki/wiki/RCC-Computing-Guide-(UChicago))
 1. Wilson
-1. EAF
+1. [Elastic Analysis Facility (Fermilab)](https://eafjupyter.readthedocs.io/en/latest/)
 1. 2080TI (coming soon)
