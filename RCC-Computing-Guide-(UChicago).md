@@ -4,11 +4,12 @@ Here, we show the link needed for signing for an account, and then the appropria
 
 
 1. Go to the [RCC Website Link](https://rcc.uchicago.edu/accounts-allocations/general-user-account-request) to get a new account.
-1. Principal Investigator account name (probably pi-CNetID): 
+1. Use the following responses to answer the application questions:
+    1. Principal Investigator account name (probably pi-CNetID): 
 `pi-nord.`
-1. software and system tools that you anticipate using for computational research at the RCC: 
+    1. software and system tools that you anticipate using for computational research at the RCC: 
 `We will use scientific Python and deep learning codebases.`
-1.  A brief summary of your work that will use RCC resources: 
+    1.  A brief summary of your work that will use RCC resources: 
 `We will perform research at the intersection of physics, cosmology, and artificial intelligence.`
 
 If you want multiple accounts, apply as above and then re-apply for the second time, including the first account on that application (there's a space to list existing account affiliations).
