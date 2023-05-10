@@ -17,6 +17,9 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 &nbsp;
 &nbsp;
 
+# VPN
+
+Sign up for VPN. You will need it for RCC access. Signing up for the UChicago VPN is fairly easy. You'll need to download Cisco AnyConnect Secure Mobility Client and log into the VPN [here](https://vpn.uchicago.edu)
 
 
 # Logging In
@@ -102,8 +105,6 @@ There is a separate partition for the KICP/A&Ap GPU allotment – to access that
 ## Notebooks 
 
 there is a guide for running Jupyter notebooks on RCC [available here](https://rcc-uchicago.github.io/user-guide/midway23/software/apps_and_envs/python/#running-jupyter-notebooks). Note that this differs if you are on VPN or not.
-
-Signing up for the UChicago VPN is fairly easy. You'll need to download Cisco AnyConnect Secure Mobility Client and log into the VPN [here](https://vpn.uchicago.edu)
 
 ## Submitting Batch jobs
 For submitting many different ("batch") jobs, there’s a [guide here](https://rcc-uchicago.github.io/user-guide/midway23/midway_submitting_jobs/#batch-jobs) and lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). The basic structure is
