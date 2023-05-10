@@ -110,7 +110,7 @@ there is a guide for running Jupyter notebooks on RCC [available here](https://r
 
 ### Notes:
 1. For submitting batch jobs, there’s a [guide](https://rcc-uchicago.github.io/user-guide/midway23/midway_submitting_jobs/#batch-jobs)
-1.  lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). 
+1. lecture notes from a KICP class [here](https://drive.google.com/file/d/1JDby-JpdrI6PvmlD6ynVXHsDgcIKGVHC/view?usp=share_link). 
 
 The basic approach is as follows
 1. Write a script: `mybatchscript.sh`
@@ -150,9 +150,11 @@ This might be unnecessarily slow if SLURM doesn’t want to dispatch that many i
 
 python mypyscript.py $SLURM_ARRAY_TASK_ID $1
 ```
-and then you would call
+The `array` flag will ensure that `mypyscript` is run with the first argument taking on values from 10-15 (inclusive) for any values of the second argument. To iterate over the second argument from 0-5 (inclusive), you would write
 `for i in {0..5}; do sbatch mybatchscript.sh $i; done`
-These will result in the same output, but they are handled by the scheduler differently
+in the command line interface.
+
+These two sets of scripts and commands will result in the same output, but they are handled by the scheduler differently.
 
 # Using Git Repositories
 
