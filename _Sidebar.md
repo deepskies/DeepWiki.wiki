@@ -18,4 +18,5 @@
 1. [Research Computing Center (UChicago)](https://github.com/deepskies/DeepWiki/wiki/RCC-Computing-Guide-(UChicago))
 1. 2080TI (coming soon)
 
-### 
+## Computing Guides:
+1. [Everything Coding/Computing](https://docs.google.com/document/d/15HjDUTr2_WXYgjUcOweU_eJD9U_NIR_UeV6l5GfA2LY/edit#heading=h.szpj3udkym3j)
