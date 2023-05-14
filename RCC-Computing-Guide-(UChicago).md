@@ -25,8 +25,7 @@ Sign up for VPN. You will need it for RCC access. Signing up for the UChicago VP
 # Logging In
 
 ## Instructions
-1. Log in with SSH at the command line,  
-```bash
+1. Log in with SSH at the command line,```bash
 ssh <cnetid>@midway2.rcc.uchicago.edu
 ```
 1. Authenticate your ID with the Duo multi-fac application (multi-fac authentication).  
