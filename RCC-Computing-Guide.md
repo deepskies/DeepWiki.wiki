@@ -64,8 +64,8 @@ RCC access does not _require_ the use of a VPN, but it can make remote notebook 
 
 #  Nodes on RCC
 
-1. `Login` nodes are your landing node -- you always log in to a `login` node. 
-1. `Compute` node can be accessed from the `login` nodes -- the most common (and easiest) way is by running `sinteractive` (with optional flags as described on the RCC website)
+1. `Login` nodes are your landing node -- you always log in to a `login` node
+1. `Compute` node can be accessed from the `login` nodes -- use these for memory intensive computations
 
 ## Login Nodes
 
@@ -86,6 +86,13 @@ RCC access does not _require_ the use of a VPN, but it can make remote notebook 
     1. `midway2-login3.rcc.uchicago.edu` is not typically available
     1. `midway.rcc.uchicago.edu` is decommissioned
 
+## Compute Nodes
+1. the most common (and recommended) way to access compute nodes is by running `sinteractive` (with optional flags as described on the RCC website)
+1. if you want to run a job for longer than you wish to be actively logged in, you can use `tmux`
+    1. `tmux` is the _terminal multiplexer_
+    1. there are many guides online, e.g. [here](https://github.com/tmux/tmux/wiki)
+    1. `tmux` is not loaded by default, so must be loaded _before_ you start an interactive job, which I do as described [here](#Bash profile)
+1. if you want to submit many jobs at once and don't want to have a different `tmux` session for everything, consider `batch` computing instead, as described [here](#Submitting Batch jobs)
 
 &nbsp;
 &nbsp;
