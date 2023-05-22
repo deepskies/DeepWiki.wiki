@@ -24,7 +24,7 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 &nbsp;
 
 # VPN
-RCC access requires the use of a VPN.
+RCC access does not _require_ the use of a VPN, but it can make remote notebook access (see [here](#Notebooks)) easier.
 1. Download Cisco AnyConnect Secure Mobility Client [here](https://vpn.uchicago.edu)
 1. Log into the VPN using the address `vpn.uchicago.edu` in the Cisco AnyConnect Secure Mobility Client dialog box
 
