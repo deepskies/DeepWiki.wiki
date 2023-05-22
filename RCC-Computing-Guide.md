@@ -25,8 +25,8 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 
 # VPN
 RCC access requires the use of a VPN.
-1. Download Cisco AnyConnect Secure Mobility Client
-1. Log into the VPN [here](https://vpn.uchicago.edu)
+1. Download Cisco AnyConnect Secure Mobility Client [here](https://vpn.uchicago.edu)
+1. Log into the VPN using the address `vpn.uchicago.edu` in the Cisco AnyConnect Secure Mobility Client dialog box
 
 # Logging In
 
