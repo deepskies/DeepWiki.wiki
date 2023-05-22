@@ -122,7 +122,7 @@ RCC access does not _require_ the use of a VPN, but it can make remote notebook 
     ```bash
     module load tmux
     ```
-1. Activate a virtual environment (described more below):
+1. Activate a virtual environment (described more [here](#Conda)):
     ```bash
     source activate <env_name>
     ```
