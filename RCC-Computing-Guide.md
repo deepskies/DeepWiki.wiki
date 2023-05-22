@@ -91,8 +91,8 @@ RCC access does not _require_ the use of a VPN, but it can make remote notebook 
 1. if you want to run a job for longer than you wish to be actively logged in, you can use `tmux`
     1. `tmux` is the _terminal multiplexer_
     1. there are many guides online, e.g. [here](https://github.com/tmux/tmux/wiki)
-    1. `tmux` is not loaded by default, so must be loaded _before_ you start an interactive job, which I do as described [here](#BashProfile)
-1. if you want to submit many jobs at once and don't want to have a different `tmux` session for everything, consider `batch` computing instead, as described [here](#Submitting)
+    1. `tmux` is not loaded by default, so must be loaded _before_ you start an interactive job, which I do as described [here](#Bash-Profile)
+1. if you want to submit many jobs at once and don't want to have a different `tmux` session for everything, consider `batch` computing instead, as described [here](#Submitting-Batch-jobs)
 
 &nbsp;
 &nbsp;
