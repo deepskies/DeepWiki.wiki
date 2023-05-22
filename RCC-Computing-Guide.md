@@ -87,7 +87,7 @@ RCC access does not _require_ the use of a VPN, but it can make remote notebook 
     1. `midway.rcc.uchicago.edu` is decommissioned
 
 ## Compute Nodes
-1. the most common (and recommended) way to access compute nodes is by running `sinteractive` (with optional flags as described on the RCC website)
+1. the most common (and recommended) way to access compute nodes is by running `sinteractive` (with optional flags as described [on the RCC website here](https://rcc-uchicago.github.io/user-guide/), and in this guide [here](#Usage))
 1. if you want to run a job for longer than you wish to be actively logged in, you can use `tmux`
     1. `tmux` is the _terminal multiplexer_
     1. there are many guides online, e.g. [here](https://github.com/tmux/tmux/wiki)
@@ -213,7 +213,7 @@ The `array` flag will ensure that `mypyscript` is run with the first argument ta
 for i in {0..5}; do sbatch mybatchscript.sh $i; done
 ```
 
-These two sets of scripts and commands will result in the same output, but they are handled by the scheduler differently.
+These two sets of scripts and commands will result in the same output, but they are handled by the scheduler differently (eg, the job names will have subscripts according to their `$SLURM_ARRAY_TASK_ID` value, so the output files will be `slurm_123456789_0.out`, `slurm_123456789_1.out`, etc. rather than `slurm_123456789.out`, `slurm_123456790.out`, `slurm_123456791.out`, etc.)
 
 # Using Git Repositories
 
