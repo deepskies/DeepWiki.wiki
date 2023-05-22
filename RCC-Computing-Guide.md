@@ -27,6 +27,7 @@ If you want multiple accounts, apply as above and then re-apply for the second t
 RCC access does not _require_ the use of a VPN, but it can make remote notebook access (see [here](#Notebooks)) easier.
 1. Download Cisco AnyConnect Secure Mobility Client [here](https://vpn.uchicago.edu)
 1. Log into the VPN using the address `vpn.uchicago.edu` in the Cisco AnyConnect Secure Mobility Client dialog box
+1. Authenticate with your `Duo` multi-factor authentication application
 
 # Logging In
 
@@ -35,7 +36,7 @@ RCC access does not _require_ the use of a VPN, but it can make remote notebook 
     ```bash
     ssh <cnetid>@midway2.rcc.uchicago.edu
     ```
-1. Authenticate your ID with the `Duo` multi-fac application (multi-fac authentication).  
+1. Authenticate your ID with the `Duo` multi-fac application.  
 1. Create an alias on  your local machine to simplify your login:
     1. Open `~/.bash_profile` locally (on your home machine).
     1. add this line: 
