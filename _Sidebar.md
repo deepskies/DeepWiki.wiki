@@ -13,7 +13,9 @@
 
 ## Computational Facilities 
 1. [Google Colaboratory](https://colab.research.google.com/)
-1. [Elastic Analysis Facility (Fermilab)](https://eafjupyter.readthedocs.io/en/latest/)
+1. Elastic Analysis Facility (EAF; Fermilab)
+    1. [EAF ReadtheDocs](https://eafjupyter.readthedocs.io/en/latest/)
+    1. Quick OnboardingGuide
 1. [Wilson Cluster (Fermilab)](https://james-simone.github.io/tutorial-Wilson-AI/)
 1. [Research Computing Center (UChicago)](https://github.com/deepskies/DeepWiki/wiki/RCC-Computing-Guide-(UChicago))
 1. 2080TI (coming soon)
