@@ -10,9 +10,9 @@
 1. Setup your environment if needed. 
     1. To use conda or mamba, you need to first initialize your shell. 
     1. From a terminal launcher, run mamba init.
-    1. Create a `.profile` in your home directory with the following content:
-<br>
-`if [ -f ~/.bashrc ]; then`<br>
-    `. ~/.bashrc`<br>
-`fi`
+    1. Create a `.profile` in your home directory with the following:
+```bash
+if [ -f ~/.bashrc ];
+    . ~/.bashrc
+```
 * For additional concerns, refer to the documentation: https://eafjupyter.readthedocs.io/en/latest/
