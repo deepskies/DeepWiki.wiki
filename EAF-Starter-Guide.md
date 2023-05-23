@@ -9,4 +9,4 @@ Settings -> Developer settings -> Personal Access tokens -> Tokens (Classic) -> 
 `if [ -f ~/.bashrc ]; then`<br>
     `. ~/.bashrc`<br>
 `fi`
-For additional concerns, refer to the documentation: https://eafjupyter.readthedocs.io/en/latest/
+* For additional concerns, refer to the documentation: https://eafjupyter.readthedocs.io/en/latest/
